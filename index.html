@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<!--
+  صفحة نموذجية (Demo) — تصميم يوسف أحمد
+  ================================================
+  عشان تخصّصها لمحل تاني، غيّر 4 حاجات بس:
+  1) اسم الجيم: دوّر على "تيتان جيم" وبدّله.
+  2) رقم الواتساب: دوّر على 201012890337 (ده الرقم اللي بيتبعت عليه الرسالة) وبدّله برقم العميل.
+     الرقم اللي ظاهر على الشاشة مكتوب كده: 0101 289 0337
+  3) الأسعار: في القسم اللي فيه id="prices".
+  4) الصور: لينكات images.unsplash.com — استبدلها بصور العميل.
+  ملاحظة: الصفحة ملف واحد (HTML + CSS + JS جواه)، فتقدر ترفعها على أي استضافة.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تيتان جيم — الدقي | جسم أقوى في ٩٠ يوم</title>
+<meta name="description" content="تيتان جيم في الدقي: أجهزة حديثة، ٦ مدربين معتمدين، خطط تمرين وتغذية، وكلاسات طول الأسبوع. أول حصة تجريبية مجانية.">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c9f24d'/%3E%3Ctext x='32' y='46' font-size='42' font-family='Tahoma,Arial' font-weight='bold' text-anchor='middle' fill='%230a0a0c'%3E%D8%AA%3C/text%3E%3C/svg%3E">
+
+<!-- معاينة اللينك على واتساب -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="تيتان جيم — الدقي">
+<meta property="og:description" content="أجهزة حديثة، مدربين معتمدين، وخطط تمرين على مقاسك. أول حصة تجريبية مجانية.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1200&h=630&q=70">
+<meta property="og:locale" content="ar_EG">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1400&q=70">
+
+<style>
+/* ============ المتغيرات ============ */
+:root{
+  --bg:#0a0a0c;
+  --panel:#131317;
+  --panel-2:#1a1a20;
+  --line:#2a2a33;
+  --ink:#f4f4f6;
+  --muted:#a1a1ad;
+  --lime:#c9f24d;
+  --lime-2:#a8d92f;
+  --radius:20px;
+  --pad:20px;
+  --max:1080px;
+  --shadow:0 20px 60px rgba(0,0,0,.45);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  font-size:17px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul{margin:0}
+ul{list-style:none;padding:0}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+.num{unicode-bidi:isolate;direction:ltr;display:inline-block}
+section[id]{scroll-margin-top:82px}
+
+/* ============ عناصر عامة ============ */
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.section{padding:64px 0}
+.section + .section{padding-top:8px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:800;letter-spacing:.2px;
+  color:var(--lime);text-transform:none;margin-bottom:14px;
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--lime);border-radius:2px}
+h2.title{
+  font-size:clamp(1.65rem,6.4vw,2.6rem);
+  font-weight:900;line-height:1.25;letter-spacing:-.4px;
+}
+.lead{color:var(--muted);margin-top:12px;font-size:16px;max-width:52ch}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--lime);color:#0a0a0c;
+  font-family:inherit;font-size:16px;font-weight:900;
+  padding:15px 26px;border-radius:999px;border:0;cursor:pointer;
+  transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
+  box-shadow:0 8px 24px rgba(201,242,77,.18);
+}
+.btn:hover{background:#d8ff63;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-ghost{
+  background:transparent;color:var(--ink);
+  border:1.5px solid rgba(255,255,255,.28);box-shadow:none;
+}
+.btn-ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.5)}
+.btn svg{flex:none}
+
+/* ============ الهيدر ============ */
+.site-header{
+  position:fixed;inset:0 0 auto 0;z-index:60;
+  transition:background .25s ease, backdrop-filter .25s ease, border-color .25s ease;
+  border-bottom:1px solid transparent;
+}
+.site-header.scrolled{
+  background:rgba(10,10,12,.86);
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom-color:var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;height:66px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.3px;font-size:19px}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;flex:none;
+  background:var(--lime);color:#0a0a0c;
+  display:grid;place-items:center;font-size:18px;font-weight:900;
+}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:1.5px;line-height:1}
+.nav{display:none;gap:26px;font-size:15px;font-weight:600;color:#cfcfd8}
+.nav a{transition:color .15s ease}
+.nav a:hover{color:var(--lime)}
+.header-cta{display:none}
+
+/* ============ الهيرو ============ */
+.hero{
+  position:relative;min-height:94svh;display:flex;align-items:flex-end;
+  padding:110px 0 44px;overflow:hidden;isolation:isolate;
+}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;filter:brightness(.62) saturate(.85) contrast(1.05)}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(to top, var(--bg) 1%, rgba(10,10,12,.93) 28%, rgba(10,10,12,.62) 58%, rgba(10,10,12,.78) 100%),
+    radial-gradient(80% 55% at 80% 15%, rgba(201,242,77,.12), transparent 70%);
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(201,242,77,.12);border:1px solid rgba(201,242,77,.35);
+  color:var(--lime);font-size:13px;font-weight:800;
+  padding:7px 14px;border-radius:999px;margin-bottom:18px;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(201,242,77,.18)}
+.hero h1{
+  font-size:clamp(2.35rem,10.5vw,4.4rem);
+  font-weight:900;line-height:1.08;letter-spacing:-1.6px;
+  margin:0 0 16px;
+}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero h1 .h1-l2{display:block;white-space:nowrap}
+.hero p.sub{color:#e2e2e8;font-size:17px;max-width:44ch;margin-bottom:26px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-actions .btn{flex:1 1 auto;min-width:200px}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
+  margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);
+}
+.hero-stats div strong{display:block;font-size:22px;font-weight:900;letter-spacing:-.5px}
+.hero-stats div span{font-size:13px;color:var(--muted)}
+
+/* ============ المميزات ============ */
+.features{display:grid;gap:14px}
+.feature{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 20px;transition:border-color .2s ease, transform .2s ease;
+}
+.feature:hover{border-color:#3a3a46;transform:translateY(-2px)}
+.feature-icon{
+  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+  background:rgba(201,242,77,.1);border:1px solid rgba(201,242,77,.25);
+  color:var(--lime);margin-bottom:14px;
+}
+.feature h3{font-size:17.5px;font-weight:800;margin-bottom:6px}
+.feature p{color:var(--muted);font-size:15px;line-height:1.7}
+
+/* ============ الأسعار ============ */
+.prices{display:grid;gap:16px;margin-top:26px}
+.price-card{
+  position:relative;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px 22px;display:flex;flex-direction:column;
+}
+.price-card.popular{
+  background:linear-gradient(170deg, rgba(201,242,77,.1), var(--panel) 55%);
+  border-color:rgba(201,242,77,.45);
+  box-shadow:0 18px 50px rgba(201,242,77,.08);
+}
+.tag{
+  position:absolute;top:-13px;right:22px;
+  background:var(--lime);color:#0a0a0c;font-size:12.5px;font-weight:900;
+  padding:5px 14px;border-radius:999px;
+}
+.price-name{font-size:15px;font-weight:800;color:var(--muted);letter-spacing:.3px}
+.price-amount{display:flex;align-items:baseline;gap:6px;margin:10px 0 4px}
+.price-amount b{font-size:40px;font-weight:900;letter-spacing:-1.5px;line-height:1}
+.price-amount span{font-size:15px;color:var(--muted);font-weight:700}
+.price-old{font-size:14px;color:#7d7d8a;text-decoration:line-through;margin-bottom:16px}
+.price-old.hide{visibility:hidden}
+.price-card ul{display:grid;gap:10px;margin:6px 0 22px;font-size:15px;color:#d9d9e0}
+.price-card li{display:flex;gap:9px;align-items:flex-start}
+.price-card li svg{flex:none;margin-top:6px;color:var(--lime)}
+.price-card .btn{width:100%;margin-top:auto}
+.price-note{font-size:13.5px;color:#7d7d8a;margin-top:16px;text-align:center}
+
+/* ============ المواعيد ============ */
+.days{display:grid;gap:12px;margin-top:26px}
+.day{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-start;
+}
+.day-name{
+  font-weight:900;font-size:15.5px;color:var(--lime);
+  min-width:66px;padding-top:2px;
+}
+.day-classes{display:grid;gap:8px;flex:1 1 180px}
+.class-row{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.class-row .time{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.day.rest .day-name{color:var(--muted)}
+.day.rest .class-row{color:var(--muted)}
+
+/* ============ الصور ============ */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:26px}
+.gallery figure{margin:0;overflow:hidden;border-radius:14px;background:var(--panel-2);aspect-ratio:1/1}
+.gallery figure:first-child{grid-column:span 2;aspect-ratio:16/10}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.gallery figure:hover img{transform:scale(1.04)}
+
+/* ============ آراء الأعضاء ============ */
+.quotes{display:grid;gap:14px;margin-top:26px}
+.quote{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;display:flex;flex-direction:column;gap:14px;
+}
+.stars{display:flex;gap:3px;color:var(--lime)}
+.quote p{font-size:15.5px;line-height:1.8}
+.who{display:flex;align-items:center;gap:11px;margin-top:auto}
+.avatar{
+  width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:rgba(201,242,77,.12);color:var(--lime);font-weight:900;font-size:15px;
+  border:1px solid rgba(201,242,77,.25);
+}
+.who b{display:block;font-size:14.5px;font-weight:800}
+.who span{font-size:12.5px;color:var(--muted)}
+
+/* ============ المكان ============ */
+.place{display:grid;gap:18px;margin-top:26px}
+.map{
+  border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  background:var(--panel-2);line-height:0;
+}
+.map iframe{width:100%;min-width:100%;height:300px;border:0;display:block;filter:grayscale(.35) contrast(1.05)}
+.place-info{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.place-row{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid var(--line)}
+.place-row:last-child{border-bottom:0;padding-bottom:0}
+.place-row:first-child{padding-top:0}
+.place-row svg{flex:none;color:var(--lime);margin-top:4px}
+.place-row b{display:block;font-size:15px;font-weight:800;margin-bottom:2px}
+.place-row span{font-size:14.5px;color:var(--muted);line-height:1.65}
+
+/* ============ شريط الدعوة ============ */
+.cta-band{
+  position:relative;margin:26px 0 0;padding:70px 0;overflow:hidden;isolation:isolate;
+  border-block:1px solid var(--line);
+}
+.cta-band img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.cta-band::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg, rgba(10,10,12,.72), rgba(10,10,12,.9));
+}
+.cta-band h2{font-size:clamp(1.7rem,7vw,2.7rem);font-weight:900;letter-spacing:-.8px;line-height:1.2;max-width:22ch}
+.cta-band p{color:#c9c9d2;margin:12px 0 24px;max-width:40ch}
+.cta-band .btn{width:100%;max-width:320px}
+
+/* ============ الفوتر ============ */
+.site-footer{padding:44px 0 100px;color:var(--muted);font-size:14px}
+.footer-top{display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:flex-start}
+.footer-brand{max-width:260px}
+.footer-brand p{margin-top:10px;line-height:1.7}
+.footer-links{display:grid;gap:8px}
+.footer-links a:hover{color:var(--lime)}
+.footer-bottom{
+  margin-top:28px;padding-top:18px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:13px;
+}
+.demo-credit{color:#6f6f7c}
+
+/* ============ شريط الموبايل الثابت ============ */
+.mobile-bar{
+  position:fixed;inset:auto 0 0 0;z-index:70;display:flex;gap:10px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(10,10,12,.92);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+}
+.mobile-bar .btn{flex:1;padding:14px 16px;font-size:15.5px}
+.mobile-bar .btn-ghost{flex:0 0 auto;padding-inline:18px}
+
+/* ============ الشاشات الكبيرة ============ */
+@media (min-width:720px){
+  :root{--pad:32px}
+  body{font-size:17px}
+  .nav{display:flex}
+  .header-cta{display:inline-flex;padding:11px 20px;font-size:15px}
+  .section{padding:88px 0}
+  .hero{padding-bottom:64px}
+  .hero-stats{grid-template-columns:repeat(4,1fr)}
+  .features{grid-template-columns:repeat(2,1fr);gap:16px}
+  .prices{grid-template-columns:repeat(3,1fr);align-items:stretch}
+  .days{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .gallery figure:first-child{grid-column:span 2;aspect-ratio:auto}
+  .quotes{grid-template-columns:repeat(3,1fr)}
+  .place{grid-template-columns:1.1fr 1fr;align-items:stretch}
+  .map iframe{height:360px}
+  .cta-band .btn{width:auto}
+  .mobile-bar{display:none}
+  .site-footer{padding-bottom:44px}
+}
+@media (min-width:1000px){
+  .features{grid-template-columns:repeat(4,1fr)}
+  .days{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== الهيدر ===== -->
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="تيتان جيم — الرئيسية">
+      <span class="brand-mark" aria-hidden="true">ت</span>
+      <span>تيتان جيم<small>TITAN GYM</small></span>
+    </a>
+    <nav class="nav" aria-label="روابط الصفحة">
+      <a href="#why">ليه تيتان</a>
+      <a href="#prices">الأسعار</a>
+      <a href="#schedule">المواعيد</a>
+      <a href="#place">المكان</a>
+    </nav>
+    <a class="btn header-cta" href="https://wa.me/201012890337?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%AA%D9%8A%D8%AA%D8%A7%D9%86%20%D8%AC%D9%8A%D9%85%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83." target="_blank" rel="noopener">احجز حصة مجانية</a>
+  </div>
+</header>
+
+<!-- ===== الهيرو ===== -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1400&q=70" alt="صالة تيتان جيم — أجهزة أوزان وكارديو" fetchpriority="high" width="1400" height="933">
+  </div>
+  <div class="wrap">
+    <span class="hero-badge"><span class="dot"></span> الدقي · الجيزة · مفتوح دلوقتي</span>
+    <h1>جسم أقوى<span class="h1-l2">في <em>90 يوم</em></span></h1>
+    <p class="sub">أجهزة حديثة، ٦ مدربين معتمدين، وبرنامج تمرين وتغذية مكتوب على مقاسك. أول حصة تجريبية علينا.</p>
+    <div class="hero-actions">
+      <a class="btn" href="https://wa.me/201012890337?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%AA%D9%8A%D8%AA%D8%A7%D9%86%20%D8%AC%D9%8A%D9%85%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AD%D8%B5%D8%A9%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9." target="_blank" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2z"/></svg>
+        احجز حصتك المجانية
+      </a>
+      <a class="btn btn-ghost" href="#prices">شوف الأسعار</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>+450</strong><span>عضو مشترك</span></div>
+      <div><strong>6</strong><span>مدربين معتمدين</span></div>
+      <div><strong>7</strong><span>أيام في الأسبوع</span></div>
+      <div><strong>6ص–12م</strong><span>مواعيد العمل</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ليه تيتان ===== -->
+<section class="section" id="why">
+  <div class="wrap">
+    <span class="eyebrow">ليه تيتان</span>
+    <h2 class="title">مش بس أجهزة… نظام كامل يوصّلك لهدفك</h2>
+    <p class="lead">بنبدأ بقياس وتقييم، وبعدها برنامج مكتوب ليك، ومتابعة كل أسبوع لحد ما توصل.</p>
+
+    <div class="features" style="margin-top:26px">
+      <article class="feature">
+        <div class="feature-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 10v4M6 7.5v9M18 7.5v9M21.5 10v4M6 12h12"/></svg>
+        </div>
+        <h3>أجهزة جديدة بالكامل</h3>
+        <p>أوزان حرة، أجهزة مقاومة، وكارديو بأسعار Premium — الصالة كلها اتجددت في 2025.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.2 5.6.5-4.2 3.7 1.3 5.5L12 15l-4.9 2.9 1.3-5.5L4.2 8.7l5.6-.5z"/></svg>
+        </div>
+        <h3>مدرب معاك خطوة بخطوة</h3>
+        <p>برنامج تمرين مكتوب، تصحيح للأداء، ومتابعة أسبوعية على واتساب مع مدربك.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.3-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.7-7 10-7 10z"/></svg>
+        </div>
+        <h3>خطة تغذية بسيطة</h3>
+        <p>نظام أكل من أكل البيت وميزانيتك، من غير حرمان ولا مكملات إجبارية.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 016 0v2"/></svg>
+        </div>
+        <h3>كلاسات طول الأسبوع</h3>
+        <p>كروس فيت، بوكسينج، ويوغا — مشترك مجانًا مع أي باقة شهرية.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== الأسعار ===== -->
+<section class="section" id="prices">
+  <div class="wrap">
+    <span class="eyebrow">الأسعار</span>
+    <h2 class="title">اختار الباقة اللي على قدّك</h2>
+    <p class="lead">كل الباقات فيها دخول غير محدود للصالة والكلاسات. من غير رسوم تسجيل.</p>
+
+    <div class="prices">
+      <article class="price-card">
+        <div class="price-name">شهري</div>
+        <div class="price-amount"><b>650</b><span>ج.م / شهر</span></div>
+        <div class="price-old hide">—</div>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> دخول غير محدود 7 أيام</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> برنامج تمرين مبدئي</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> حصة تجريبية مجانية</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/201012890337?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%D8%A9." target="_blank" rel="noopener">اشترك شهري</a>
+      </article>
+
+      <article class="price-card popular">
+        <span class="tag">الأكثر اختيارًا</span>
+        <div class="price-name">3 شهور</div>
+        <div class="price-amount"><b>1,650</b><span>ج.م</span></div>
+        <div class="price-old">بدل 1,950 ج.م</div>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> كل مميزات الشهري</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> متابعة شهرية مع مدرب</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> قياس نسبة الدهون كل شهر</li>
+        </ul>
+        <a class="btn" href="https://wa.me/201012890337?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D8%A8%D8%A7%D9%82%D8%A9%203%20%D8%B4%D9%87%D9%88%D8%B1." target="_blank" rel="noopener">اشترك 3 شهور</a>
+      </article>
+
+      <article class="price-card">
+        <div class="price-name">سنوي</div>
+        <div class="price-amount"><b>5,200</b><span>ج.م / سنة</span></div>
+        <div class="price-old">بدل 7,800 ج.م</div>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> كل مميزات الـ3 شهور</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> خطة تغذية كاملة</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> حصتين مع مدرب شخصي</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/201012890337?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%D8%A9." target="_blank" rel="noopener">اشترك سنوي</a>
+      </article>
+    </div>
+    <p class="price-note">الأسعار شاملة الضرائب · التجديد من تاريخ الاشتراك · إلغاء الاشتراك قبل التجديد بأسبوع</p>
+  </div>
+</section>
+
+<!-- ===== المواعيد ===== -->
+<section class="section" id="schedule">
+  <div class="wrap">
+    <span class="eyebrow">المواعيد</span>
+    <h2 class="title">جدول الكلاسات الأسبوعي</h2>
+    <p class="lead">الكلاسات مجانية لأعضاء الباقات. الأماكن محدودة — احجز مكانك على واتساب قبل الحصة.</p>
+
+    <div class="days">
+      <div class="day">
+        <div class="day-name">السبت</div>
+        <div class="day-classes">
+          <div class="class-row"><span>حديد — أوزان حرة</span><span class="time">6:00 م</span></div>
+          <div class="class-row"><span>كروس فيت</span><span class="time">8:00 م</span></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-name">الأحد</div>
+        <div class="day-classes">
+          <div class="class-row"><span>بوكسينج للمبتدئين</span><span class="time">7:00 م</span></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-name">الاتنين</div>
+        <div class="day-classes">
+          <div class="class-row"><span>حديد — أوزان حرة</span><span class="time">6:00 م</span></div>
+          <div class="class-row"><span>HIIT كارديو</span><span class="time">8:30 م</span></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-name">الثلاثاء</div>
+        <div class="day-classes">
+          <div class="class-row"><span>كروس فيت</span><span class="time">7:00 م</span></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-name">الأربعاء</div>
+        <div class="day-classes">
+          <div class="class-row"><span>يوغا وإطالة</span><span class="time">8:00 م</span></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-name">الخميس</div>
+        <div class="day-classes">
+          <div class="class-row"><span>حديد — أوزان حرة</span><span class="time">6:00 م</span></div>
+          <div class="class-row"><span>بوكسينج</span><span class="time">8:00 م</span></div>
+        </div>
+      </div>
+      <div class="day rest">
+        <div class="day-name">الجمعة</div>
+        <div class="day-classes">
+          <div class="class-row"><span>كارديو حر (من غير كلاس)</span><span class="time">10:00 ص – 10:00 م</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== الصور ===== -->
+<section class="section" id="photos">
+  <div class="wrap">
+    <span class="eyebrow">جوّه الصالة</span>
+    <h2 class="title">شوف المكان قبل ما تيجي</h2>
+
+    <div class="gallery">
+      <figure><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=70" alt="رفوف الدامبلز في صالة الأوزان" fetchpriority="high" decoding="async" width="1000" height="625"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=700&q=70" alt="عضو بيتدرب بدمبل أمام مرايا الصالة" loading="lazy" decoding="async" width="700" height="700"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1584466977773-e625c37cdd50?auto=format&fit=crop&w=700&q=70" alt="مدرب بيساعد عضو على جهاز البنش" loading="lazy" decoding="async" width="700" height="700"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?auto=format&fit=crop&w=700&q=70" alt="تمرين سكوات بالبار في صالة الأوزان" loading="lazy" decoding="async" width="700" height="700"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=70" alt="كلاس يوغا وإطالة داخل الصالة" loading="lazy" decoding="async" width="700" height="700"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=700&q=70" alt="تمرين عقلة على البار" loading="lazy" decoding="async" width="700" height="700"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=700&q=70" alt="تمرين الرفعة الميتة بالبار" loading="lazy" decoding="async" width="700" height="700"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== آراء الأعضاء ===== -->
+<section class="section" id="reviews">
+  <div class="wrap">
+    <span class="eyebrow">آراء الأعضاء</span>
+    <h2 class="title">ناس بدأت زيك</h2>
+
+    <div class="quotes">
+      <article class="quote">
+        <div class="stars" aria-label="5 من 5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .9-5.2 4.7 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.5l7-.9z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .9-5.2 4.7 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.5l7-.9z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .9-5.2 4.7 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.5l7-.9z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .9-5.2 4.7 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.5l7-.9z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .9-5.2 4.7 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.5l7-.9z"/></svg>
+        </div>
+        <p>«خسّيت 14 كيلو في 5 شهور من غير ما أبطل أكل بيتي. الفرق كان في الجدول والمتابعة.»</p>
+        <div class="who"><span class="avatar" aria-hidden="true">أ</span><span><b>أحمد سامي</b><span>عضو من 2024</span></span></div>
+      </article>
+
+      <article class="quote">
+        <div class="stars" aria-label="5 من 5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .9-5.2 4.7 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.5l7-.9z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .9-5.2 4.7 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.5l7-.9z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .9-5.2 4.7 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.5l7-.9z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .9-5.2 4.7 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.5l7-.9z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .9-5.2 4.7 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.5l7-.9z"/></svg>
+        </div>
+        <p>«أول مرة أتمرن بجدول واضح ومدرب بيسأل عليّا لو غبت. المكان نضيف والمواعيد مريحة بعد الشغل.»</p>
+        <div class="who"><span class="avatar" aria-hidden="true">م</span><span><b>مروة عادل</b><span>عضو من 2025</span></span></div>
+      </article>
+
+      <article class="quote">
+        <div class="stars" aria-label="5 من 5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .9-5.2 4.7 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.5l7-.9z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .9-5.2 4.7 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.5l7-.9z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .9-5.2 4.7 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.5l7-.9z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .9-5.2 4.7 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.5l7-.9z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .9-5.2 4.7 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.5l7-.9z"/></svg>
+        </div>
+        <p>«كنت بتمرن لوحدي وبعمل حركات غلط. المدرب ظبط الأداء، والنتيجة ظهرت في شهرين.»</p>
+        <div class="who"><span class="avatar" aria-hidden="true">ك</span><span><b>كريم فتحي</b><span>عضو من 2025</span></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== المكان ===== -->
+<section class="section" id="place">
+  <div class="wrap">
+    <span class="eyebrow">المكان</span>
+    <h2 class="title">قريب منك في الدقي</h2>
+
+    <div class="place">
+      <div class="map">
+        <iframe src="https://maps.google.com/maps?q=30.0370,31.2115&amp;z=16&amp;hl=ar&amp;output=embed" title="خريطة موقع تيتان جيم في الدقي" width="600" height="300" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="place-info">
+        <div class="place-row">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div><b>العنوان</b><span>٢٧ شارع التحرير، الدقي، الجيزة — الدور الأول</span></div>
+        </div>
+        <div class="place-row">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><b>المواعيد</b><span>السبت – الخميس: 6 ص – 12 م<br>الجمعة: 10 ص – 10 م</span></div>
+        </div>
+        <div class="place-row">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2z"/></svg>
+          <div><b>للحجز والاستفسار</b><span><a href="tel:+201012890337" style="color:var(--lime)"><span class="num">0101 289 0337</span></a> — واتساب متاح</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== دعوة ===== -->
+<section class="cta-band">
+  <img src="https://images.unsplash.com/photo-1599058917765-a780eda07a3e?auto=format&fit=crop&w=1200&q=65" alt="" loading="lazy" aria-hidden="true">
+  <div class="wrap">
+    <h2>أول حصة علينا — تعالى جرّب من غير ما تدفع</h2>
+    <p>ابعتلنا على واتساب، وقولنا هدفك، وإحنا نظبطلك موعد أول حصة في نفس اليوم.</p>
+    <a class="btn" href="https://wa.me/201012890337?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AD%D8%B5%D8%A9%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9." target="_blank" rel="noopener">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2z"/></svg>
+      كلمنا على واتساب
+    </a>
+  </div>
+</section>
+
+<!-- ===== الفوتر ===== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">ت</span><span>تيتان جيم<small>TITAN GYM</small></span></a>
+        <p>صالة أوزان وكارديو وكلاسات في قلب الدقي. ٦ مدربين معتمدين، وبرامج تمرين وتغذية لكل مستوى.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#why">ليه تيتان</a>
+        <a href="#prices">الأسعار</a>
+        <a href="#schedule">المواعيد</a>
+        <a href="#place">المكان</a>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+201012890337"><span class="num">0101 289 0337</span></a>
+        <a href="https://wa.me/201012890337" target="_blank" rel="noopener">واتساب</a>
+        <a href="https://maps.google.com/?q=%D8%A7%D9%84%D8%AF%D9%82%D9%8A%D8%8C%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9" target="_blank" rel="noopener">الموقع على الخريطة</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 تيتان جيم — كل الحقوق محفوظة.</span>
+      <span class="demo-credit">صفحة نموذجية من تصميم يوسف أحمد · <span class="num">0101 289 0337</span></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== شريط الموبايل ===== -->
+<div class="mobile-bar">
+  <a class="btn" href="https://wa.me/201012890337?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AD%D8%B5%D8%A9%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9." target="_blank" rel="noopener">احجز حصة مجانية</a>
+  <a class="btn btn-ghost" href="tel:+201012890337" aria-label="اتصل بينا">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7a2 2 0 011.7 2z"/></svg>
+  </a>
+</div>
+
+<script>
+  // هيدر بيبقى معتم بعد ما تنزل بالصفحة
+  (function () {
+    var header = document.querySelector('.site-header');
+    var onScroll = function () {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+</body>
+</html>
